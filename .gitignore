@@ -1,0 +1,20 @@
+# игра, образы и собранное: в репозиторий не кладём
+/stage/
+/usb/source/
+*.dmg
+*.zip
+*.log
+/sha256.txt
+.DS_Store
+# в work храним только сценарии
+/work/*
+!/work/*.sh
+!/work/*.py
+!/work/*.swift
+!/work/lang/
+/work/lang/*
+!/work/lang/*.py
+!/work/lang/*.sh
+!/work/lang/urls.txt
+!/work/lang/list.json
+/usb/SHA256.txt
