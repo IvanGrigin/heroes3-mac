@@ -68,5 +68,6 @@ MULTIPLAYER
   first player's address, port 3030. Players can use different languages.
 
 CREDITS
-  Engine: VCMI 1.8.0, https://vcmi.eu, GNU GPL v2 or later.
+  Engine: VCMI 1.8.0, https://vcmi.eu, GNU GPL v2 or later. Its source code with our changes is inside the app:
+  Contents/Resources/source.
   Translations: https://github.com/vcmi-mods. Fonts: Noto, SIL Open Font License.
