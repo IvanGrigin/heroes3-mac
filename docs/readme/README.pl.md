@@ -10,11 +10,13 @@ Wersja na Maca oparta na [VCMI 1.8.0](https://vcmi.eu): ostry obraz na ekranach 
 | --- | --- |
 | ![Wybór języka](../screenshots/languages-pl.jpg) | ![Bitwa (po angielsku)](../screenshots/battle-en.jpg) |
 
-To repozytorium nie zawiera plików gry: ani danych, ani tłumaczeń, ani gotowego obrazu dysku. Należą one do właścicieli praw, dlatego potrzebujesz własnej kopii gry.
+**[Pobierz Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1,8 GB)
+
+Obraz zawiera wszystko: silnik, dane gry i 30 języków. Dane gry należą do właścicieli praw, dlatego obraz jest tylko do użytku osobistego.
 
 ## Instalacja
 
-1. Otwórz `Heroes-III.dmg`. Sposób jego przygotowania opisano [po angielsku](../../README.md#build).
+1. Pobierz i otwórz [`Heroes-III.dmg`](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg).
 2. Przeciągnij grę do folderu Aplikacje.
 3. Uruchom ją z tego folderu.
 

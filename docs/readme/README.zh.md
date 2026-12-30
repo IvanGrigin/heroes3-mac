@@ -10,11 +10,13 @@
 | --- | --- |
 | ![选择语言](../screenshots/languages-zh.jpg) | ![战斗](../screenshots/battle-zh.jpg) |
 
-本仓库不包含游戏文件：没有游戏数据、翻译包或现成的磁盘映像。这些内容归各自的权利人所有，你需要自备游戏。
+**[下载 Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1.8 GB)
+
+磁盘映像已包含全部内容：引擎、游戏数据和 30 种语言。游戏数据归权利人所有，因此仅供个人使用。
 
 ## 安装
 
-1. 打开 `Heroes-III.dmg`。构建方法见[英文说明](../../README.md#build)。
+1. 下载并打开[`Heroes-III.dmg`](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)。
 2. 把游戏拖到“应用程序”文件夹。
 3. 从“应用程序”中启动游戏。
 

@@ -10,11 +10,13 @@
 | --- | --- |
 | ![Вибір мови](../screenshots/languages-uk.jpg) | ![Бій](../screenshots/battle-uk.jpg) |
 
-У цьому репозиторії немає файлів гри: ні даних, ні перекладів, ні готового образу. Вони належать правовласникам, тому потрібна власна копія гри.
+**[Завантажити Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1,8 ГБ)
+
+В образі є все: рушій, дані гри та 30 мов. Дані гри належать правовласникам, тому образ призначений лише для особистого користування.
 
 ## Встановлення
 
-1. Відкрийте `Heroes-III.dmg`. Як його зібрати, описано [англійською](../../README.md#build).
+1. Завантажте й відкрийте [`Heroes-III.dmg`](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg).
 2. Перетягніть гру в папку «Програми».
 3. Запустіть її звідти.
 

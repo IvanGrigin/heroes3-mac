@@ -15,12 +15,14 @@ menu, and multiplayer. It runs natively on arm64 without an emulator, on macOS 1
 | --- | --- |
 | ![Host map](docs/screenshots/map-ru.jpg) | ![Guest map](docs/screenshots/map-guest-uk.jpg) |
 
-This repository contains no game files: no game data, no translation packs, no ready disk image. They belong to their
-rights holders, so you need your own copy of the game.
+**[Download Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1.8 GB)
+
+The disk image has everything inside: the engine, the game data, and all 30 languages. The game data belongs to its rights
+holders, so the image is for personal use only. The code in this repository contains no game files.
 
 ## Install
 
-1. Open `Heroes-III.dmg`, which you build with the steps below.
+1. Download and open [`Heroes-III.dmg`](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg).
 2. Drag the game onto the Applications folder.
 3. Start it from Applications.
 
