@@ -2,6 +2,8 @@
 
 # Heroes of Might and Magic III for Mac with Apple silicon
 
+**[Download Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1.8 GB)
+
 A build of [VCMI 1.8.0](https://vcmi.eu) tuned for the Mac: a sharp Retina picture, a list of 30 languages in the main
 menu, and multiplayer. It runs natively on arm64 without an emulator, on macOS 11 and later.
 
@@ -124,3 +126,7 @@ The share of translated text. English is the original. The packs come from the
 
 VCMI and the changes to it are under GPL v2 or later, see [`src/license.txt`](src/license.txt). The Noto fonts are under
 the SIL Open Font License.
+
+---
+
+**[Download Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1.8 GB)

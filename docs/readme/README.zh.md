@@ -2,6 +2,8 @@
 
 # 英雄无敌 III：Apple 芯片 Mac 版
 
+**[下载 Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1.8 GB)
+
 基于 [VCMI 1.8.0](https://vcmi.eu) 的 Mac 版本：Retina 清晰画面，主菜单可选 30 种语言，支持多人游戏。原生运行于 arm64，无需模拟器，支持 macOS 11 及更高版本。
 
 ![主菜单](../screenshots/menu-zh.jpg)
@@ -33,3 +35,7 @@
 ## 更多信息
 
 引擎改动、构建步骤、测试和语言完成度见[英文页面](../../README.md)。
+
+---
+
+**[下载 Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1.8 GB)

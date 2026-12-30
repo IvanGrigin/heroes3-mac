@@ -2,6 +2,8 @@
 
 # Герои Меча и Магии III для Mac на Apple Silicon
 
+**[Скачать Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1,8 ГБ)
+
 Сборка [VCMI 1.8.0](https://vcmi.eu) с правками для Mac: чёткая картинка на Retina, список из 30 языков в главном меню,
 игра вдвоём. Работает нативно на arm64, без эмулятора, macOS 11 и новее.
 
@@ -127,3 +129,7 @@
 ## Лицензия
 
 VCMI и правки к нему — GPL v2 или новее, текст в [`src/license.txt`](../../src/license.txt). Шрифты Noto — SIL Open Font License.
+
+---
+
+**[Скачать Heroes-III.dmg](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1,8 ГБ)

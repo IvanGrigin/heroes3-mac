@@ -2,6 +2,8 @@
 
 # Heroes of Might and Magic III für Macs mit Apple-Chip
 
+**[Heroes-III.dmg herunterladen](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1,8 GB)
+
 Eine Mac-Version auf Basis von [VCMI 1.8.0](https://vcmi.eu): scharfes Bild auf Retina-Displays, 30 Sprachen im Hauptmenü und Mehrspielermodus. Läuft nativ auf arm64 ohne Emulator, ab macOS 11.
 
 ![Hauptmenü](../screenshots/menu-de.jpg)
@@ -33,3 +35,7 @@ Ihr könnt an einem Computer oder über das Netzwerk spielen: Einer erstellt das
 ## Mehr
 
 Änderungen an der Engine, Build, Tests und der Stand der Übersetzungen stehen auf der [englischen Seite](../../README.md).
+
+---
+
+**[Heroes-III.dmg herunterladen](https://github.com/IvanGrigin/heroes3-mac/releases/latest/download/Heroes-III.dmg)** (1,8 GB)
