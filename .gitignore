@@ -11,6 +11,7 @@
 !/work/*.sh
 !/work/*.py
 !/work/*.swift
+!/work/release-notes.md
 !/work/lang/
 /work/lang/*
 !/work/lang/*.py
