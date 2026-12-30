@@ -1,77 +1,83 @@
-# Герои Меча и Магии III для Mac на Apple Silicon
+**English** · [Русский](docs/readme/README.ru.md) · [Українська](docs/readme/README.uk.md) · [简体中文](docs/readme/README.zh.md) · [Deutsch](docs/readme/README.de.md) · [Français](docs/readme/README.fr.md) · [Español](docs/readme/README.es.md) · [Polski](docs/readme/README.pl.md)
 
-Сборка [VCMI 1.8.0](https://vcmi.eu) с правками для Mac: чёткая картинка на Retina, список из 30 языков в главном меню,
-игра вдвоём. Работает нативно на arm64, без эмулятора, macOS 11 и новее.
+# Heroes of Might and Magic III for Mac with Apple silicon
 
-![Главное меню](docs/screenshots/menu-ru.jpg)
+A build of [VCMI 1.8.0](https://vcmi.eu) tuned for the Mac: a sharp Retina picture, a list of 30 languages in the main
+menu, and multiplayer. It runs natively on arm64 without an emulator, on macOS 11 and later.
 
-| Выбор языка | Меню на украинском |
+![Main menu](docs/screenshots/menu-en.jpg)
+
+| Language list | Battle |
 | --- | --- |
-| ![Список языков](docs/screenshots/languages.jpg) | ![Меню на украинском](docs/screenshots/menu-uk.jpg) |
+| ![Language list](docs/screenshots/languages-en.jpg) | ![Battle in English](docs/screenshots/battle-en.jpg) |
 
-| Карта, хост | Та же партия у гостя, по-украински |
+| Network game: the host plays in Russian | The guest plays the same game in Ukrainian |
 | --- | --- |
-| ![Карта](docs/screenshots/map-ru.jpg) | ![Карта у гостя](docs/screenshots/map-guest-uk.jpg) |
+| ![Host map](docs/screenshots/map-ru.jpg) | ![Guest map](docs/screenshots/map-guest-uk.jpg) |
 
-| Бой на украинском | Бой на китайском |
+This repository contains no game files: no game data, no translation packs, no ready disk image. They belong to their
+rights holders, so you need your own copy of the game.
+
+## Install
+
+1. Open `Heroes-III.dmg`, which you build with the steps below.
+2. Drag the game onto the Applications folder.
+3. Start it from Applications.
+
+The game has no paid Apple signature. If macOS blocks the first start of a downloaded copy, open System Settings →
+Privacy & Security and click Open Anyway. You only do this once.
+
+The game starts in Russian. To change the language, click the button in the bottom right corner of the main menu and pick
+one from the list. The game restarts by itself, and your saves stay.
+
+## What changed in the engine
+
+All changes are in commits on top of the untouched VCMI source (`src/`, based on commit `319be55`).
+
+- **Retina.** The window is drawn in screen pixels. Before, macOS stretched a picture of half the size.
+- **Scale.** On the Mac the interface uses a whole-number scale, 300% on a 3024×1964 display, so nothing is blurred.
+- **Languages.** A button in the main menu opens the list, and the game restarts in the chosen language.
+- **Log.** The level is `info` instead of `trace`: 0.7 MB instead of 80 MB in 20 seconds of a computer-only game, which
+  got through 72 game days instead of 51 in that time.
+- **Small things.** Less repeated work on the map, in battles, and with the cursor and text. Scrolling is even at 60 and
+  120 Hz.
+
+## Build
+
+You need a Mac with Apple silicon, `cmake`, [`uv`](https://docs.astral.sh/uv/), the Xcode command line tools, and about
+1 GB of space for the engine.
+
+1. Build the engine: `work/setup.sh`. The first run takes about ten minutes.
+2. Prepare `stage/Герои III.app`. If you already have an image, copy the app from it:
+   `ditto "/Volumes/Heroes III/Герои III.app" "stage/Герои III.app"`. Otherwise take `VCMI.app` 1.8.0, add the game data
+   (`extract.sh` reads it from an image of the Mac version), fix the map names (`work/rename_maps.py`), and install the
+   translations (`work/lang/get.sh`, then `python3 -I work/lang/install.py`).
+3. Put the engine into the app and sign it: `work/assemble.sh`.
+4. Build the disk image: `work/release.sh Heroes-III.dmg`. It never overwrites an existing file.
+
+`work/release.sh` signs the app locally. If the keychain has a Developer ID Application certificate, it signs with that,
+sends the image to Apple for notarization (`notarytool` profile `heroes`), and staples the result. This path is untested,
+because there is no such certificate yet. The game itself was tested in the hardened runtime that Apple requires.
+
+## Test
+
+| Command | What it does |
 | --- | --- |
-| ![Бой](docs/screenshots/battle-uk.jpg) | ![Бой](docs/screenshots/battle-zh.jpg) |
+| `work/lang/all.sh` | plays every language briefly with no window, sound, or network |
+| `work/view.sh ukrainian` | takes a picture of a game in one language |
+| `work/langwin.sh english german` | takes pictures of the language list and of the menu after a switch, needs `work/lang_patch.py` |
+| `work/mp.sh` | plays a network game between two copies on one Mac, needs `work/mp_patch.py` |
+| `work/meter <pid> 5` | counts new frames in a window, build it with `swiftc -O work/meter.swift -o work/meter` |
+| `python3 -I work/lang/cover.py` | measures how complete the translations are |
 
-![Сетевое лобби](docs/screenshots/lobby-ru.jpg)
+Not tested: a game between two different Macs, the online lobby, an external display.
 
-Файлов игры здесь нет: ни данных, ни пакетов перевода, ни готового образа. Они принадлежат своим правообладателям.
+## Languages
 
-## Что изменено в движке
+The share of translated text. English is the original. The packs come from the
+[VCMI catalog](https://github.com/vcmi-mods), and their authors translated part of the text by machine.
 
-Все правки собраны в одном коммите поверх чистого VCMI (`src/`, основа — коммит `319be55`).
-
-- **Retina.** Окно рисуется в пикселях экрана. Раньше картинка считалась в точках, и macOS растягивала её вдвое.
-- **Масштаб.** На Mac берётся целое увеличение, чтобы картинка ложилась пиксель в пиксель: 300% на 3024×1964.
-- **Языки.** Кнопка в меню открывает список, после выбора игра перезапускается.
-- **Журнал.** Уровень `info` вместо `trace`: 0,7 МБ вместо 80 МБ за 20 секунд партии компьютеров, ходы на 40% быстрее.
-- **Мелочи.** Меньше лишней работы на карте, в бою, с курсором и текстом; ровная прокрутка при 60 и 120 Гц.
-
-## Как собрать
-
-Нужны Mac с чипом Apple, `cmake`, [`uv`](https://docs.astral.sh/uv/), инструменты Xcode и около 1 ГБ места.
-
-1. Собрать движок: `work/setup.sh`. Первый раз это минут десять.
-2. Подготовить `stage/Герои III.app`. Если есть готовый образ, скопировать приложение из него:
-   `ditto "/Volumes/Heroes III/Герои III.app" "stage/Герои III.app"`. Если нет, взять `VCMI.app` 1.8.0, добавить данные игры
-   (`extract.sh` достаёт их из образа Mac-версии), поправить имена карт (`work/rename_maps.py`) и поставить переводы
-   (`work/lang/get.sh`, затем `python3 -I work/lang/install.py`).
-3. Вложить движок в приложение и подписать: `work/assemble.sh`.
-4. Собрать образ для раздачи: `work/release.sh Heroes-III.dmg`. Готовый файл с тем же именем он не перезапишет.
-
-### Подпись Apple
-
-Без сертификата подпись локальная. Если такой образ скачать из интернета, macOS остановит первый запуск, и его надо
-разрешить в «Системные настройки» → «Конфиденциальность и безопасность». Чтобы игра открывалась сразу:
-
-1. вступить в Apple Developer Program и создать сертификат «Developer ID Application»;
-2. один раз сохранить доступ к проверке: `xcrun notarytool store-credentials heroes`;
-3. снова запустить `work/release.sh`: он сам подпишет, отправит на проверку и приложит её результат к образу.
-
-Усиленный режим, который для этого нужен, проверен: игра в нём работает.
-
-## Как проверить
-
-| Команда | Что делает |
-| --- | --- |
-| `work/lang/all.sh` | каждый язык: партия компьютеров без окна, звука и сети |
-| `work/view.sh ukrainian` | снимок партии на языке |
-| `work/mp.sh` | сетевая партия двух копий на одном Mac, сначала нужна тестовая правка `work/mp_patch.py` |
-| `work/meter <pid> 5` | частота новых кадров окна, собрать: `swiftc -O work/meter.swift -o work/meter` |
-| `python3 -I work/lang/cover.py` | полнота переводов |
-
-Не проверено: игра между двумя разными Mac, онлайн-лобби, внешний монитор.
-
-## Языки
-
-Доля переведённых строк, английский — язык оригинала. Пакеты взяты из [каталога VCMI](https://github.com/vcmi-mods),
-часть строк в них авторы перевели машиной.
-
-| Язык | Игра | Карты | Кампании | Новые окна движка |
+| Language | Game | Maps | Campaigns | New engine windows |
 | --- | ---: | ---: | ---: | ---: |
 | Ελληνικά | 100% | 100% | 99% | 0% |
 | 日本語 | 99% | 99% | 100% | 88% |
@@ -103,15 +109,16 @@
 | Español | 90% | 29% | 75% | 78% |
 | 正體字 | 96% | 48% | 24% | 97% |
 
-## Что где лежит
+## Folders
 
-- `src/` — VCMI с правками;
-- `start.m` — программа запуска: свой профиль игрока и список пакетов перевода;
-- `work/` — сценарии сборки и проверки;
-- `dmg/` — вид окна образа и права приложения для подписи;
-- `usb/` — инструкции, которые кладутся рядом с игрой;
-- `docs/tickets/` — постановки, ход работы и замеры.
+- `src/`: VCMI with the changes;
+- `start.m`: the launcher, which sets up the player profile and the list of translation packs;
+- `work/`: build and test scripts;
+- `dmg/`: the look of the disk image window and the app entitlements;
+- `usb/`: the instructions shipped with the game, in Russian and English;
+- `docs/tickets/`: task descriptions, progress, and measurements, in Russian.
 
-## Лицензия
+## License
 
-VCMI и правки к нему — GPL v2 или новее, текст в [`src/license.txt`](src/license.txt). Шрифты Noto — SIL Open Font License.
+VCMI and the changes to it are under GPL v2 or later, see [`src/license.txt`](src/license.txt). The Noto fonts are under
+the SIL Open Font License.
