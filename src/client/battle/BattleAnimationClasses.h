@@ -302,7 +302,7 @@ public:
 class DummyAnimation : public BattleAnimation
 {
 private:
-	int counter;
+	float elapsed; // seconds
 	int howMany;
 public:
 	bool init() override;

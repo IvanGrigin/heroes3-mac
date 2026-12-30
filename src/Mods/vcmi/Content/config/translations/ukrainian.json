@@ -1,4 +1,5 @@
 {
+	"vcmi.lobby.filterLabel" : "Фільтр:",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Сфера вразливості}\nЗнімає природний опір магії у всіх істот на полі бою.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Додаткові удари}\nЦей загін може атакувати ${val} разів додатково.",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Додаткові атаки у відповідь}\nЗагін може завдати ${val} додаткових ударів у відповідь.",
@@ -1014,6 +1015,7 @@
 	"vcmi.logicalExpressions.separator.and": " та ",
 	"vcmi.logicalExpressions.separator.list": ", ",
 	"vcmi.logicalExpressions.separator.or": ", або ",
+	"vcmi.mainMenu.language" : "Мова",
 	"vcmi.mainMenu.chooseAvailableServers": "Оберіть сервер для підключення",
 	"vcmi.mainMenu.hostTCP": "Створити TCP/IP гру",
 	"vcmi.mainMenu.ipAddress": "Локальна IP-адреса",

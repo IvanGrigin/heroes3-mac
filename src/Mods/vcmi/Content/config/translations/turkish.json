@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtre:",
+	"vcmi.mainMenu.language" : "Dil",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Zayıflık Küresi}\nSavaş alanındaki tüm yaratıkların doğal büyü direncini ortadan kaldırır.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Ek Saldırılar}\nBu birim ${val} ek saldırı yapabilir.",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Ek Misillemeler}\nBu birim ek ${val} kez misilleme yapabilir.",

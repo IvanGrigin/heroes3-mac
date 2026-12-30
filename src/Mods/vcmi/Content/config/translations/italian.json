@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtro:",
+	"vcmi.mainMenu.language" : "Lingua",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Doppio colpo}\nAttacca due volte",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Ritorsioni aggiuntive}\nPuò contrattaccare ${val} volte in più",
 	"core.bonus.ATTACKS_ALL_ADJACENT.description": "{Attacco a 360°}\nAttacca tutti i nemici adiacenti",

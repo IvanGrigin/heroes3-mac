@@ -1,4 +1,5 @@
 {
+	"vcmi.lobby.filterLabel" : "筛选：",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{毁灭之球}\n消除战场上所有生物的魔法抗性。",
 	"artifact.core.spellScroll.spellName.default": "未鉴定的",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{连击}\n生物可以连击${val} 次。",
@@ -1014,6 +1015,7 @@
 	"vcmi.logicalExpressions.separator.and": " 和 ",
 	"vcmi.logicalExpressions.separator.list": "， ",
 	"vcmi.logicalExpressions.separator.or": "或 ",
+	"vcmi.mainMenu.language" : "语言",
 	"vcmi.mainMenu.chooseAvailableServers": "选择可加入的服务器",
 	"vcmi.mainMenu.hostTCP": "创建TCP/IP游戏",
 	"vcmi.mainMenu.ipAddress": "本地IP地址",

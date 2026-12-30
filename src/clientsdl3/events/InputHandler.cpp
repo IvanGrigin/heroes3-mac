@@ -372,7 +372,14 @@ void InputHandler::preprocessEvent(const SDL_Event & ev)
 	}
 	// SDL3 split SDL2's SIZE_CHANGED in two. Android posts only RESIZED - it enters immersive
 	// mode after the window exists - and SDL drops the derived pixel size event as a duplicate.
-	else if(ev.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED || ev.type == SDL_EVENT_WINDOW_RESIZED)
+	// Desktop only: moving to a display with another density changes the pixel size without a
+	// point resize. The desktop path compares the pixel size in onScreenResize, so repeated events
+	// do not rebuild the buffers again; the mobile path would recreate the window every time.
+	else if(ev.type == SDL_EVENT_WINDOW_PIXEL_SIZE_CHANGED || ev.type == SDL_EVENT_WINDOW_RESIZED
+#ifndef VCMI_MOBILE
+		|| ev.type == SDL_EVENT_WINDOW_DISPLAY_SCALE_CHANGED || ev.type == SDL_EVENT_WINDOW_DISPLAY_CHANGED
+#endif
+		)
 	{
 		std::scoped_lock interfaceLock(ENGINE->interfaceMutex);
 #ifdef VCMI_MOBILE
@@ -416,15 +423,6 @@ void InputHandler::preprocessEvent(const SDL_Event & ev)
 		return;
 	}
 
-#ifndef VCMI_EMULATE_TOUCHSCREEN_WITH_MOUSE
-	//preprocessing
-	if(ev.type == SDL_EVENT_MOUSE_MOTION)
-	{
-		std::scoped_lock interfaceLock(ENGINE->interfaceMutex);
-		ENGINE->cursor().cursorMove(ev.motion.x, ev.motion.y);
-	}
-#endif
-
 	{
 		std::unique_lock<std::mutex> lock(eventsMutex);
 
@@ -461,14 +459,35 @@ void InputHandler::preprocessEvent(const SDL_Event & ev)
 void InputHandler::fetchEvents()
 {
 	SDL_Event ev;
+#ifndef VCMI_EMULATE_TOUCHSCREEN_WITH_MOUSE
+	// only the last position of this batch matters for the cursor, so take interfaceMutex once
+	bool hasMotion = false;
+	Point lastMotion;
+#endif
 
 	while(SDL_PollEvent(&ev))
 	{
 		// touch events stay normalized and are left alone
 		InputSourceMouse::convertToRenderCoordinates(ev);
 
+#ifndef VCMI_EMULATE_TOUCHSCREEN_WITH_MOUSE
+		if(ev.type == SDL_EVENT_MOUSE_MOTION)
+		{
+			hasMotion = true;
+			lastMotion = Point(ev.motion.x, ev.motion.y);
+		}
+#endif
+
 		preprocessEvent(ev);
 	}
+
+#ifndef VCMI_EMULATE_TOUCHSCREEN_WITH_MOUSE
+	if(hasMotion)
+	{
+		std::scoped_lock interfaceLock(ENGINE->interfaceMutex);
+		ENGINE->cursor().cursorMove(lastMotion.x, lastMotion.y);
+	}
+#endif
 }
 
 bool InputHandler::isKeyboardCmdDown() const

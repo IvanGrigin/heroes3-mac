@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtrs:",
+	"vcmi.mainMenu.language" : "Valoda",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Ievainojamības lode}\nNegatīva visu kaujas laukā esošo radību dabiskajai maģijas pretestībai",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Papildu uzbrukumi}\nVienība var uzbrukt vēl ${val} reizes",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Papildu atriebības}\nVienība var atriebties ${val} papildu reizes",

@@ -144,6 +144,12 @@ int ScreenHandler::getInterfaceScalingPercentage() const
 #endif
 		// prefer a little below maximum - to give space for extended UI
 		int preferredMaximalScaling = maximalScaling * 10 / 12;
+#ifdef VCMI_MAC
+		// a whole-number scale maps every upscaled pixel to one screen pixel, so the image is not resampled
+		int wholeScaling = (preferredMaximalScaling + 99) / 100 * 100;
+		if (wholeScaling <= maximalScaling)
+			preferredMaximalScaling = wholeScaling;
+#endif
 		userScaling = std::max(std::min(maximalScaling, preferredMinimalScaling), preferredMaximalScaling);
 	}
 
@@ -505,7 +511,7 @@ EUpscalingFilter ScreenHandler::loadUpscalingFilter() const
 	Point logicalResolution = getPreferredLogicalResolution();
 
 	float scaleX = static_cast<float>(outputResolution.x) / logicalResolution.x;
-	float scaleY = static_cast<float>(outputResolution.x) / logicalResolution.x;
+	float scaleY = static_cast<float>(outputResolution.y) / logicalResolution.y;
 	float scaling = std::min(scaleX, scaleY);
 	int systemMemoryMb = SDL_GetSystemRAM();
 
@@ -514,6 +520,12 @@ EUpscalingFilter ScreenHandler::loadUpscalingFilter() const
 
 	if (systemMemoryMb <= 4096)
 		return EUpscalingFilter::NONE; // xbrz2 may use ~1.0 - 1.5 Gb of RAM and has notable CPU cost - avoid on low-spec hardware
+
+#ifdef VCMI_MAC
+	// Retina displays need 3x: xbrz2 would be stretched on the way to the screen
+	if (scaling > 2.01f && systemMemoryMb >= 16000)
+		return scaling > 3.01f ? EUpscalingFilter::XBRZ_4 : EUpscalingFilter::XBRZ_3;
+#endif
 
 	// Only using xbrz2 for autoselection.
 	// Higher options may have high system requirements and should be only selected explicitly by player
@@ -608,11 +620,17 @@ SDL_Window * ScreenHandler::createWindow()
 #ifndef VCMI_MOBILE
 	Point dimensions = getPreferredWindowResolution();
 
+	// window size is in points, render output in pixels: without this flag macOS stretches a point-sized back buffer
+	uint64_t densityFlags = 0;
+#ifdef VCMI_MAC
+	densityFlags = SDL_WINDOW_HIGH_PIXEL_DENSITY;
+#endif
+
 	switch(getPreferredWindowMode())
 	{
 		case EDisplayMode::FULLSCREEN_EXCLUSIVE:
 		{
-			SDL_Window * result = createWindowImpl(dimensions, SDL_WINDOW_HIDDEN, false);
+			SDL_Window * result = createWindowImpl(dimensions, SDL_WINDOW_HIDDEN | densityFlags, false);
 			if(result != nullptr)
 			{
 				SDL_DisplayID displayID = displayIndexToID(getPreferredDisplayIndex());
@@ -629,12 +647,12 @@ SDL_Window * ScreenHandler::createWindow()
 		case EDisplayMode::FULLSCREEN:
 			// with no fullscreen mode set, SDL_WINDOW_FULLSCREEN is borderless at desktop resolution
 			// fullscreen is applied asynchronously on Wayland and until then SDL uses requested size, with 0x0 turning into 1x1 window
-			return createWindowImpl(dimensions, SDL_WINDOW_FULLSCREEN, false);
+			return createWindowImpl(dimensions, SDL_WINDOW_FULLSCREEN | densityFlags, false);
 
 		case EDisplayMode::WINDOWED:
 		{
 			bool maximized = settings["video"]["windowMaximized"].Bool();
-			SDL_Window * result = createWindowImpl(dimensions, SDL_WINDOW_RESIZABLE | (maximized ? SDL_WINDOW_MAXIMIZED : 0), true);
+			SDL_Window * result = createWindowImpl(dimensions, SDL_WINDOW_RESIZABLE | (maximized ? SDL_WINDOW_MAXIMIZED : 0) | densityFlags, true);
 			if(result && !maximized)
 				setWindowedGeometry(result, displayIndexToID(getPreferredDisplayIndex()), dimensions, true);
 			return result;
@@ -678,11 +696,14 @@ bool ScreenHandler::onScreenResize(bool keepWindowResolution)
 		// the stored resolution is the windowed one, so a fullscreen window must not overwrite it
 		if (getPreferredWindowMode() == EDisplayMode::WINDOWED && !(SDL_GetWindowFlags(mainWindow) & SDL_WINDOW_MAXIMIZED))
 		{
-			auto res = getRenderResolution();
+			// settings hold window size in points; the render output size is in pixels
+			int width = 0;
+			int height = 0;
+			SDL_GetWindowSize(mainWindow, &width, &height);
 
 			Settings video = settings.write["video"];
-			video["resolution"]["width"].Integer() = res.x;
-			video["resolution"]["height"].Integer() = res.y;
+			video["resolution"]["width"].Integer() = width;
+			video["resolution"]["height"].Integer() = height;
 		}
 
 		// Only recreate buffers (no window changes!)

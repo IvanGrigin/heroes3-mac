@@ -72,7 +72,7 @@
 				"language" : {
 					"type" : "string",
 					"enum" : [ "english", "belarusian", "bulgarian", "czech", "chinese", "tchinese", "dutch", "faroese", "filipino", "finnish", "french", "german", "greek", "hungarian", "italian", "japanese", "korean", "latvian", "lithuanian", "norwegian", "polish", "portuguese", "romanian", "russian", "serbian", "spanish", "swedish", "turkish", "ukrainian", "vietnamese" ],
-					"default" : "english"
+					"default" : "russian"
 				},
 				"gameDataLanguage" : {
 					"type" : "string",
@@ -704,7 +704,7 @@
 				},
 				"loggers" : {
 					"type" : "array",
-					"default" : [ { "domain" : "global", "level" : "trace" }, { "domain" : "rng", "level" : "info" }, { "domain" : "rmg", "level" : "info" } ],
+					"default" : [ { "domain" : "global", "level" : "info" }, { "domain" : "rng", "level" : "info" }, { "domain" : "rmg", "level" : "info" } ],
 					"items" : {
 						"type" : "object",
 						"additionalProperties" : false,

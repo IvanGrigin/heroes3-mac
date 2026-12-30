@@ -176,6 +176,7 @@ BattleFieldController::BattleFieldController(BattleInterface & owner):
 	pos.h = background->height();
 
 	updateAccessibleHexes();
+	updateShake(0);
 	addUsedEvents(LCLICK | SHOW_POPUP | MOVE | TIME | GESTURE | KEYBOARD | INPUT_MODE_CHANGE | CONTROLLER_AXIS);
 }
 
@@ -192,6 +193,7 @@ bool BattleFieldController::allowsControllerPrimaryAction() const
 
 void BattleFieldController::activeStackChanged()
 {
+	invalidateMovementRange();
 	if(usesNativeController())
 	{
 		controllerFocusInitialized = false;
@@ -430,10 +432,11 @@ void BattleFieldController::startShakeAnimation()
 {
 	shakeFrameTotal = 17 * std::clamp(static_cast<int>(4.0f - AnimationControls::getAnimationSpeedFactor()), 1, 3);
 	shakeFrameCounter = 0;
+	shakeElapsed = 0.f;
 	shakeOffset = earthquakeShakeOffsets[0];
 }
 
-void BattleFieldController::updateShake()
+void BattleFieldController::updateShake(uint32_t msPassed)
 {
 	if (shakeFrameCounter >= shakeFrameTotal)
 	{
@@ -441,7 +444,9 @@ void BattleFieldController::updateShake()
 		return;
 	}
 
-	shakeFrameCounter++;
+	// frame index follows real time, 60 fps is the base rate of the offset table
+	shakeElapsed += msPassed / 1000.f;
+	shakeFrameCounter = static_cast<int>(shakeElapsed * 60.f);
 	if (shakeFrameCounter < shakeFrameTotal)
 		shakeOffset = earthquakeShakeOffsets[shakeFrameCounter % earthquakeShakeOffsets.size()];
 	else
@@ -727,7 +732,24 @@ BattleHexArray BattleFieldController::getMovementRangeForHoveredStack()
 		return BattleHexArray();
 
 	auto hoveredStack = getHoveredStack();
-	return hoveredStack ? owner.getBattle()->battleGetOccupiableHexes(hoveredStack, true) : BattleHexArray();
+	if(!hoveredStack)
+		return BattleHexArray();
+
+	// the range is a reachability search, so it is reused while the stack and battle state stay the same
+	if(!cachedMovementValid || cachedMovementStack != hoveredStack || cachedMovementPos != hoveredStack->getPosition())
+	{
+		cachedMovementRange = owner.getBattle()->battleGetOccupiableHexes(hoveredStack, true);
+		cachedMovementStack = hoveredStack;
+		cachedMovementPos = hoveredStack->getPosition();
+		cachedMovementValid = true;
+	}
+	return cachedMovementRange;
+}
+
+void BattleFieldController::invalidateMovementRange()
+{
+	cachedMovementValid = false;
+	cachedMovementStack = nullptr;
 }
 
 BattleHexArray BattleFieldController::getHighlightedHexesForMovementTarget()
@@ -1140,7 +1162,7 @@ void BattleFieldController::tick(uint32_t msPassed)
 			unitNavigationRepeat = unitNavigationRepeat == 0 ? 320 : 110;
 		}
 	}
-	updateShake();
+	updateShake(msPassed);
 	updateAccessibleHexes();
 	owner.stacksController->tick(msPassed);
 	owner.obstacleController->tick(msPassed);

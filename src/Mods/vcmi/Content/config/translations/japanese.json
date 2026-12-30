@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "絞り込み：",
+	"vcmi.mainMenu.language" : "言語",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{脆弱性のオーブ}\n戦場にいるすべてのクリーチャーの自然魔法耐性を無効にします。",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{追加攻撃}\nユニットはさらに${val}回攻撃できる。",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{追加反撃}\nユニットは${val}回追加で反撃できる。",

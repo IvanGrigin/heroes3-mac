@@ -80,7 +80,7 @@ class ScreenHandler final : public IScreenHandler
 	Point getPreferredLogicalResolution() const;
 
 	/// Dimensions of output window, if different from logicalResolution SDL will perform scaling
-	/// This value is what player views as window size
+	/// Window size in points (SDL window coordinates), not render pixels
 	Point getPreferredWindowResolution() const;
 
 	EDisplayMode getPreferredWindowMode() const;

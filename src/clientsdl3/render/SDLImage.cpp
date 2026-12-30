@@ -397,9 +397,9 @@ std::shared_ptr<SDLImageShared> SDLImageShared::createScaled(const SDLImageShare
 
 	auto scaler = std::make_shared<SDLImageScaler>(from->surf, Rect(from->margins, from->fullSize), true);
 
-	const auto & scalingTask = [self, algorithm, scaler]()
+	const auto & scalingTask = [self, algorithm, integerScaleFactor, scaler]()
 	{
-		scaler->scaleSurfaceIntegerFactor(ENGINE->screenHandler().getScalingFactor(), algorithm);
+		scaler->scaleSurfaceIntegerFactor(integerScaleFactor, algorithm);
 
 		if (ENGINE->screenHandler().isSharpeningEnabled())
 			scaler->sharpenResult(ENGINE->screenHandler().getSharpeningStrength());
@@ -420,7 +420,8 @@ std::shared_ptr<SDLImageShared> SDLImageShared::createScaled(const SDLImageShare
 
 size_t SDLImageShared::bytesUsed() const
 {
-	if(surf == nullptr)
+	// an upscale task writes surf on a worker thread and clears the flag after it, so surf is read only once the flag is clear
+	if(upscalingInProgress || surf == nullptr)
 		return sizeof(SDLImageShared);
 
 	// a surface can be shared between several images, so split its cost between the holders

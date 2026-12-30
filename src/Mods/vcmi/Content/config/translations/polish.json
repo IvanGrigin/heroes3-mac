@@ -1,4 +1,5 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtr:",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Kula Wrażliwości}\nNeguje naturalną odporność na magię wszystkich stworzeń na polu bitwy.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Dodatkowe Uderzenia}\nJednostka ma zdolność dodatkowych uderzeń - ${val}.",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Dodatkowy Odwet}\nJednostka ma zdolność dodatkowych kontrataków - ${val}.",
@@ -970,6 +971,7 @@
 	"vcmi.logicalExpressions.separator.and": " i ",
 	"vcmi.logicalExpressions.separator.list": ", ",
 	"vcmi.logicalExpressions.separator.or": ", lub ",
+	"vcmi.mainMenu.language" : "Język",
 	"vcmi.mainMenu.chooseAvailableServers": "Wybierz preferowany serwer do dołączenia",
 	"vcmi.mainMenu.hostTCP": "Stwórz grę TCP/IP",
 	"vcmi.mainMenu.ipAddress": "Lokalny adres IP",

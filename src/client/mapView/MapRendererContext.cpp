@@ -454,7 +454,7 @@ bool MapRendererAdventureFadingContext::tileAnimated(const int3 & coordinates) c
 	if(!isInMap(coordinates))
 		return false;
 
-	auto objects = getObjects(coordinates);
+	const auto & objects = getObjects(coordinates);
 	if(vstd::contains(objects, target))
 		return true;
 
@@ -499,7 +499,7 @@ bool MapRendererAdventureMovingContext::tileAnimated(const int3 & coordinates) c
 	if(!isInMap(coordinates))
 		return false;
 
-	auto objects = getObjects(coordinates);
+	const auto & objects = getObjects(coordinates);
 	if(vstd::contains(objects, target))
 		return true;
 

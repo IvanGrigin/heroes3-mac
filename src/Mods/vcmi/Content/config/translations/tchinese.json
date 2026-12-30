@@ -1,4 +1,5 @@
 {
+	"vcmi.lobby.filterLabel" : "篩選：",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{毀滅之球}\n消除戰場上所有生物的魔法抗性。",
 	"artifact.core.spellScroll.spellName.default": "未鑑別",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{額外攻擊}\n此單位可額外攻擊 ${val} 次。",
@@ -970,6 +971,7 @@
 	"vcmi.logicalExpressions.separator.and": " 和 ",
 	"vcmi.logicalExpressions.separator.list": "， ",
 	"vcmi.logicalExpressions.separator.or": "，或 ",
+	"vcmi.mainMenu.language" : "語言",
 	"vcmi.mainMenu.chooseAvailableServers": "選擇可加入的伺服器",
 	"vcmi.mainMenu.hostTCP": "建立TCP/IP遊戲",
 	"vcmi.mainMenu.ipAddress": "本地IP位址",

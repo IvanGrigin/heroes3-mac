@@ -73,7 +73,8 @@ private:
 
 	CLoggerDomain domain;
 	CLogger * parent;
-	ELogLevel::ELogLevel level;
+	// atomic: read without a lock on every log call, written under mx in setLevel
+	std::atomic<ELogLevel::ELogLevel> level;
 	std::vector<std::unique_ptr<ILogTarget> > targets;
 	mutable std::mutex mx;
 	static std::recursive_mutex smx;
@@ -212,7 +213,12 @@ public:
 	void write(const LogRecord & record) override;
 
 private:
+	void rotate();
+
 	std::fstream file;
 	CLogFormatter formatter;
 	mutable std::mutex mx;
+	boost::filesystem::path path;
+	std::uintmax_t bytesWritten = 0;
+	std::chrono::steady_clock::time_point lastFlush;
 };

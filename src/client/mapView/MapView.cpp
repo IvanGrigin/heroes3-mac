@@ -174,6 +174,10 @@ void MapView::show(Canvas & to)
 {
 	actions->setContext(controller->getContext());
 	BasicMapView::show(to);
+
+	// only the first frame of a rebuilt view repaints everything, later frames update changed tiles
+	// not in BasicMapView: the puzzle window keeps the flag set while its pieces fade
+	needFullUpdate = false;
 }
 
 MapView::MapView(const Point & offset, const Point & dimensions)
@@ -257,14 +261,29 @@ void MapView::postSwipe(uint32_t msPassed)
 		}
 		swipeHistory.clear();
 	} else
+	{
 		postSwipeSpeed = 0.0;
+
+		// a release only looks at samples inside the catch window, so older ones are dropped during the drag
+		const uint32_t now = ENGINE->input().getTicks();
+		std::erase_if(swipeHistory, [&](const std::pair<uint32_t, Point> & x) { return now - x.first >= static_cast<uint32_t>(postSwipeCatchIntervalMs); });
+	}
 	if(postSwipeSpeed > postSwipeMinimalSpeed) {
-		double len = postSwipeSpeed * static_cast<double>(msPassed);
-		Point delta = Point(len * cos(postSwipeAngle), len * sin(postSwipeAngle));
+		// speed decays as exp(-k t), so the glide covers the same distance at any frame rate
+		const double decay = std::exp(-postSwipeSlowdownSpeed * static_cast<double>(msPassed));
+		const double len = postSwipeSpeed * (1.0 - decay) / postSwipeSlowdownSpeed;
 
-		controller->setViewCenter(model->getMapViewCenter() + delta, model->getLevel());
+		// the view is in whole pixels; the fraction is carried over so slow glides do not stall
+		postSwipeRemainderX += len * cos(postSwipeAngle);
+		postSwipeRemainderY += len * sin(postSwipeAngle);
+		const int deltaX = static_cast<int>(postSwipeRemainderX);
+		const int deltaY = static_cast<int>(postSwipeRemainderY);
+		postSwipeRemainderX -= deltaX;
+		postSwipeRemainderY -= deltaY;
 
-		postSwipeSpeed /= 1 + msPassed * postSwipeSlowdownSpeed;
+		controller->setViewCenter(model->getMapViewCenter() + Point(deltaX, deltaY), model->getLevel());
+
+		postSwipeSpeed *= decay;
 	}
 }
 

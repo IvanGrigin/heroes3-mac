@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Szűrő:",
+	"vcmi.mainMenu.language" : "Nyelv",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{A sebezhetőség gömbje}\nSemlegesíti minden lény természetes varázsellenállását a csatamezőn.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{További támadások}\nEz a lény még ${val} alkalommal támadhat.",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{További ellencsapások}\nEz a lény még ${val} alkalommal tehet ellencsapást.",

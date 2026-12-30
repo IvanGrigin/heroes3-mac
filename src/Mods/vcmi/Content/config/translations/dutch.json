@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filter:",
+	"vcmi.mainMenu.language" : "Taal",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Bol van Kwetsbaarheid}\nNeutraliseert de natuurlijke magische weerstand van alle wezens op het slagveld",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Extra aanvallen}\nDe eenheid kan nog ${val} keer extra aanvallen.",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Extra vergeldingsmaatregelen}\nEenheid kan ${val} extra keren vergeldingsmaatregelen nemen",

@@ -21,6 +21,12 @@ class CursorHardware : public ICursor
 {
 	std::shared_ptr<IImage> cursorImage;
 
+	// what the current SDL cursor was built from, to skip rebuilding it for the same frame and scale
+	Point cachedPivot;
+	int cachedScalePercent;
+	int cachedScalingFactor;
+	float cachedDensity;
+
 	SDL_Cursor * cursor;
 
 public:

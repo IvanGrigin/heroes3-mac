@@ -1,4 +1,5 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtr:",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Koule zranitelnosti}\nRuší přirozenou magickou odolnost všech bytostí na bojišti.",
 	"artifact.core.spellScroll.spellName.default": "neidentifikováno",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Další útoky}\nTato jednotka může zaútočit ještě ${val}x.",
@@ -1014,6 +1015,7 @@
 	"vcmi.logicalExpressions.separator.and": " a ",
 	"vcmi.logicalExpressions.separator.list": ", ",
 	"vcmi.logicalExpressions.separator.or": ", nebo ",
+	"vcmi.mainMenu.language" : "Jazyk",
 	"vcmi.mainMenu.chooseAvailableServers": "Vyberte dostupný server pro připojení",
 	"vcmi.mainMenu.hostTCP": "Pořádat hru TCP/IP",
 	"vcmi.mainMenu.ipAddress": "Místní IP adresa",

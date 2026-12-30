@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Филтер:",
+	"vcmi.mainMenu.language" : "Језик",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Кугла рањивости}\nПоништава природну магијску отпорност свих створења на бојном пољу",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Додатни напади}\nЈединица може напасти додатних ${val} пута",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Додатне одмазде}\nЈединица може да узврати ${val} додатних пута",

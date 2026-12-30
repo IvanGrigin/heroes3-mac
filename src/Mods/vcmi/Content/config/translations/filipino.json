@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filter:",
+	"vcmi.mainMenu.language" : "Wika",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Orb of Vulnerability}\nPinawawalang-bisa ang natural na resistensya ng mahika ng lahat ng nilalang sa larangan ng digmaan",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Karagdagang mga pag-atake}\nMaaaring umatake ang yunit nang karagdagang ${val} beses",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Karagdagang mga paghihiganti}\nMaaaring gumanti ang yunit ng ${val} na dagdag na beses",

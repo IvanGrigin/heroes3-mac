@@ -91,6 +91,7 @@ void CursorHandler::set(const std::string & index)
 	currentCursorID = index;
 	currentCursorIndex = 0;
 	frameTime = 0;
+	currentFrame = 0;
 	for (size_t i = 0; i < cursors.size(); ++i)
 	{
 		if (cursors[i].cursorID == index)
@@ -275,6 +276,10 @@ void CursorHandler::updateAnimatedCursor()
 
 	while (newFrame >= animation->size())
 		newFrame -= animation->size();
+
+	// update() runs every rendered frame, but the animation changes frame only every 100 ms
+	if (newFrame == currentFrame)
+		return;
 
 	currentFrame = newFrame;
 	cursorImage = animation->getImage(currentFrame);

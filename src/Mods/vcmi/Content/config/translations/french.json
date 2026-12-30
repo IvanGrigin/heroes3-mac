@@ -1,4 +1,5 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtre :",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Globe de Vulnérabilité}\nNeutralise la résistance naturelle à la magie de toutes les créatures du champ de bataille.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Double frappe}\nCette unité peut attaquer ${val} fois de plus.",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Représailles Supplémentaires}\nCette unité peut riposter ${val} fois de plus.",
@@ -940,6 +941,7 @@
 	"vcmi.logicalExpressions.separator.and": " et ",
 	"vcmi.logicalExpressions.separator.list": ", ",
 	"vcmi.logicalExpressions.separator.or": ", ou ",
+	"vcmi.mainMenu.language" : "Langue",
 	"vcmi.mainMenu.chooseAvailableServers": "Choisir un serveur disponible à rejoindre",
 	"vcmi.mainMenu.hostTCP": "Hôte de jeu TCP/IP",
 	"vcmi.mainMenu.ipAddress": "Adresse IP locale",

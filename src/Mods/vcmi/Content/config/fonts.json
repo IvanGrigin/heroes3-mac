@@ -1,0 +1,9 @@
+{
+	// Native names of languages in the language list, for scripts that are missing in the main font
+	"lowPriority" : true,
+	"bitmap" : [ "BIGFONT", "CALLI10R", "CREDITS", "HISCORE", "MEDFONT", "SMALFONT", "TIMES08R", "TINY", "VERD10B" ],
+	"trueType" :
+	{
+		"MEDFONT" : { "file" : "NotoSerifCJK-LanguageNames.ttf", "size" : [ 13, 26, 39, 52] }
+	}
+}

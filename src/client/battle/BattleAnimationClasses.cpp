@@ -227,7 +227,7 @@ DeathAnimation::DeathAnimation(BattleInterface & owner, const CStack * stack, bo
 
 DummyAnimation::DummyAnimation(BattleInterface & owner, int howManyFrames)
 	: BattleAnimation(owner),
-	  counter(0),
+	  elapsed(0.f),
 	  howMany(howManyFrames)
 {
 	logAnim->debug("Created dummy animation for %d frames", howManyFrames);
@@ -240,8 +240,9 @@ bool DummyAnimation::init()
 
 void DummyAnimation::tick(uint32_t msPassed)
 {
-	counter++;
-	if(counter > howMany)
+	// howMany counts frames at the 60 fps base; ms keeps the pause the same at any refresh rate
+	elapsed += msPassed / 1000.f;
+	if(elapsed > (howMany + 1) / 60.f)
 		delete this;
 }
 

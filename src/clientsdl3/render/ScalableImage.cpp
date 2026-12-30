@@ -648,6 +648,8 @@ std::shared_ptr<const ISharedImage> ScalableImageShared::loadOrGenerateImage(EIm
 	// the 1x image is only useful for optional images, other images are scaled from the base image below
 	for (int8_t scaling = 4; scaling > (optionalImage ? 0 : 1); --scaling)
 	{
+		if (scaling == scalingFactor)
+			continue; // the full match for this factor was looked up above
 		loadingLocator.scalingFactor = scaling;
 		auto loadedImage = ENGINE->renderHandler().loadScaledImage(loadingLocator);
 		if (loadedImage)

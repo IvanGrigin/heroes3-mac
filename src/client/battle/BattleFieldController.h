@@ -105,6 +105,12 @@ class BattleFieldController : public CIntObject
 	BattleHexArray getMovementRangeForHoveredStack();
 	BattleHexArray getHighlightedHexesForMovementTarget();
 
+	/// movement range of the hovered stack, reused until invalidateMovementRange()
+	BattleHexArray cachedMovementRange;
+	const CStack * cachedMovementStack = nullptr;
+	BattleHex cachedMovementPos;
+	bool cachedMovementValid = false;
+
 	/// Mask of the directions that the approaches use
 	static std::array<bool, 8> approachDirections(const std::vector<ActionApproach> & approaches);
 	/// Cursor test point of each allowed direction around the hex, invalid for the others
@@ -162,6 +168,9 @@ class BattleFieldController : public CIntObject
 
 public:
 	void activeStackChanged();
+
+	/// drops cached battle queries, call on any change of battle state
+	void invalidateMovementRange();
 	BattleFieldController(BattleInterface & owner);
 
 	void createHeroes();
@@ -194,10 +203,12 @@ public:
 	void startShakeAnimation();
 
 private:
-	void updateShake();
+	void updateShake(uint32_t msPassed);
 
 	/// current shake offset and animation progress
 	Point shakeOffset;
 	int shakeFrameCounter = 0;
+	/// seconds since the shake started, frames are derived from it at a 60 fps base
+	float shakeElapsed = 0.f;
 	int shakeFrameTotal = 0;
 };

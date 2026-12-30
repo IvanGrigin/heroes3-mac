@@ -419,17 +419,54 @@ void CLogConsoleTarget::setFormatter(const CLogFormatter & formatter) { this->fo
 const CColorMapping & CLogConsoleTarget::getColorMapping() const { return colorMapping; }
 void CLogConsoleTarget::setColorMapping(const CColorMapping & colorMapping) { this->colorMapping = colorMapping; }
 
+namespace
+{
+// Log file is moved to "<name>.1" (replacing the previous backup) once it reaches this size
+constexpr std::uintmax_t maxLogFileSize = 20 * 1024 * 1024;
+}
+
 CLogFileTarget::CLogFileTarget(const boost::filesystem::path & filePath, bool append):
-	file(filePath.c_str(), append ? std::ios_base::app : std::ios_base::out)
+	file(filePath.c_str(), append ? std::ios_base::app : std::ios_base::out),
+	path(filePath)
 {
 	formatter.setPattern("[%c] %l %n [%t] - %m");
+
+	boost::system::error_code ec;
+	const auto size = boost::filesystem::file_size(path, ec);
+	bytesWritten = ec ? 0 : size;
 }
 
 void CLogFileTarget::write(const LogRecord & record)
 {
 	std::string message = formatter.format(record); //formatting is slow, do it outside the lock
+	message += '\n';
+
 	std::lock_guard _(mx);
-	file << message << std::endl;
+	if(bytesWritten >= maxLogFileSize)
+		rotate();
+	file << message;
+	bytesWritten += message.size();
+
+	// Warnings and errors reach the disk at once; other lines are flushed at most once a second
+	const auto now = std::chrono::steady_clock::now();
+	if(record.level >= ELogLevel::WARN || now - lastFlush >= std::chrono::seconds(1))
+	{
+		file.flush();
+		lastFlush = now;
+	}
+}
+
+void CLogFileTarget::rotate()
+{
+	file.close();
+
+	boost::system::error_code ec;
+	boost::filesystem::path backup = path;
+	backup += ".1";
+	boost::filesystem::rename(path, backup, ec); // replaces the previous backup on POSIX
+
+	file.open(path.c_str(), std::ios_base::out | std::ios_base::trunc);
+	bytesWritten = 0;
 }
 
 const CLogFormatter & CLogFileTarget::getFormatter() const { return formatter; }

@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filter:",
+	"vcmi.mainMenu.language" : "Språk",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Sårbarhetens Klot}\nUnder strid upphäver detta klot den naturliga magiresistensen hos alla varelser på slagfältet.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Ytterligare Attacker}\nDenna enhet kan attackera ${val} extra gång(er).",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Ytterligare Vedergällningar}\nDenna enhet kan vedergälla ${val} extra gång(er).",

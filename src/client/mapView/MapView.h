@@ -59,6 +59,9 @@ class MapView : public BasicMapView
 	std::vector<std::pair<uint32_t, Point>> swipeHistory;
 	double postSwipeAngle = 0.0;
 	double postSwipeSpeed = 0.0;
+	/// Part of the glide distance below one pixel, carried into the next frames
+	double postSwipeRemainderX = 0.0;
+	double postSwipeRemainderY = 0.0;
 
 	int postSwipeCatchIntervalMs;
 	const double postSwipeSlowdownSpeed = 0.006;

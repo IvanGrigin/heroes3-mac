@@ -1,4 +1,6 @@
 {
+	"vcmi.lobby.filterLabel" : "Filtras:",
+	"vcmi.mainMenu.language" : "Kalba",
 	"artifact.core.orbOfVulnerability.bonus.noResistance": "{Pažeidžiamumo Rutulys}\nPanaikina natūralų atsparumą magijai visoms būtybėms mūšio lauke.",
 	"core.bonus.ADDITIONAL_ATTACK.description": "{Papildomi puolimai}\nŠio dalinio papildomų puolimų skaičius: ${val}",
 	"core.bonus.ADDITIONAL_RETALIATION.description": "{Papildomi atsakomieji puolimai}\nŠio dalinio papildomų atsakų skaičius: ${val}",

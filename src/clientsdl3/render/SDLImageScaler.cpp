@@ -222,10 +222,12 @@ void SDLImageScaler::sharpenResult(float sharpness)
 	assert(ret->pitch == ret->w * 4);
 
 	// RCAS reads each pixel's neighbors, so the source data must stay intact while writing the result
-	std::vector<uint32_t> original(static_cast<size_t>(ret->w) * ret->h);
-	std::memcpy(original.data(), ret->pixels, original.size() * sizeof(uint32_t));
+	// the copy is fully overwritten by memcpy, so it is not zero-filled first
+	const size_t pixelCount = static_cast<size_t>(ret->w) * ret->h;
+	auto original = std::make_unique_for_overwrite<uint32_t[]>(pixelCount);
+	std::memcpy(original.get(), ret->pixels, pixelCount * sizeof(uint32_t));
 
-	const uint32_t * srcPixels = original.data();
+	const uint32_t * srcPixels = original.get();
 	uint32_t * dstPixels = static_cast<uint32_t *>(ret->pixels);
 	const int width = ret->w;
 	const int height = ret->h;

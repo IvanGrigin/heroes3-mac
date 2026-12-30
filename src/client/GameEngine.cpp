@@ -137,6 +137,8 @@ void GameEngine::fakeMouseMove()
 		lastFrameRendered = now;
 		updateFrame();
 		screenHandlerInstance->presentScreenTexture();
+		// an unfocused window gives up the display rate; it still updates and presents every frame
+		framerate().setThrottled(!screenHandlerInstance->hasFocus());
 		framerate().framerateDelay(); // holds a constant FPS
 	}
 }

@@ -23,14 +23,24 @@ FramerateManager::FramerateManager(int targetFrameRate)
 	std::ranges::fill(lastFrameTimes, targetFrameTime);
 }
 
+void FramerateManager::setThrottled(bool value)
+{
+	throttled = value;
+}
+
 void FramerateManager::framerateDelay()
 {
-	Duration timeSpentBusy = Clock::now() - lastTimePoint;
-
-	if(!vsyncEnabled && timeSpentBusy < targetFrameTime)
+	// With vsync, presenting the frame already waits for the display; a sleep here would add a second wait
+	if(!vsyncEnabled || throttled)
 	{
-		// if FPS is higher than it should be, then wait some time
-		std::this_thread::sleep_for(targetFrameTime - timeSpentBusy);
+		nextFrameTime += targetFrameTime;
+
+		// after a long stall (breakpoint, long frame) restart the schedule instead of bursting to catch up
+		const TimePoint now = Clock::now();
+		if(nextFrameTime < now - targetFrameTime)
+			nextFrameTime = now;
+
+		std::this_thread::sleep_until(nextFrameTime);
 	}
 
 	// compute actual timeElapsed taking into account actual sleep interval

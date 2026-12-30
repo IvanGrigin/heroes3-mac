@@ -15,6 +15,15 @@
 class SDLImageShared;
 enum EFonts : int8_t;
 
+/// Rendered string and its text box size, both in scaled pixels
+struct CachedText
+{
+	/// Null if the string could not be produced
+	std::shared_ptr<SDLImageShared> image;
+	/// Text box size, without the padding around it
+	Point size;
+};
+
 /// Rendered strings kept as images so they can be drawn onto a GPU layer - the font stack
 /// writes glyphs into a surface, which a render target cannot accept. Glyphs are rendered in
 /// white and tinted with SDL_SetTextureColorMod at draw time, same as any other sprite, so the
@@ -32,7 +41,7 @@ class TextTextureCache
 	struct Entry
 	{
 		Key key;
-		std::shared_ptr<SDLImageShared> image;
+		CachedText text;
 	};
 
 	/// Most recently used first, so the tail is what gets dropped
@@ -40,14 +49,16 @@ class TextTextureCache
 	std::map<Key, std::list<Entry>::iterator> entries;
 
 public:
-	/// Image holding the rendered string in white, or null if it could not be produced. Its top
-	/// left corner is the string's top left, so callers apply alignment themselves and tint it
-	/// to the desired color while drawing.
-	std::shared_ptr<SDLImageShared> getImage(EFonts font, const std::string & text);
+	/// The image is white and padded by getPadding() on every side, the text box starts at the padding
+	CachedText getText(EFonts font, const std::string & text);
 
 	/// Drops every cached string, e.g. once the fonts they were rendered with are replaced
 	void clear();
 
-	/// Offset from the requested position to the string's top left, in scaled pixels
-	static Point getAlignmentOffset(EFonts font, ETextAlignment alignment, const std::string & text);
+	/// Margin around the text inside a cached image, in scaled pixels. Covers the outline
+	/// and shadow passes, which are drawn beyond the text box.
+	static Point getPadding();
+
+	/// Offset from the requested position to the text box's top left, in scaled pixels
+	static Point getAlignmentOffset(ETextAlignment alignment, const Point & size);
 };

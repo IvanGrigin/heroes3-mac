@@ -29,6 +29,7 @@
 #include "../gui/Shortcut.h"
 #include "../gui/WindowHandler.h"
 #include "render/Canvas.h"
+#include "render/Colors.h"
 #include "../globalLobby/GlobalLobbyLoginWindow.h"
 #include "../globalLobby/GlobalLobbyClient.h"
 #include "../globalLobby/GlobalLobbyWindow.h"
@@ -51,6 +52,8 @@
 #include "../../lib/filesystem/Filesystem.h"
 #include "../../lib/filesystem/CCompressedStream.h"
 #include "../../lib/modding/CModHandler.h"
+#include "../../lib/modding/ModDescription.h"
+#include "../../lib/texts/Languages.h"
 #include "../../lib/VCMIDirs.h"
 #include "../../lib/CStopWatch.h"
 #include "../../lib/CThreadHelper.h"
@@ -172,7 +175,7 @@ void CMenuScreen::keyPressed(EShortcut key)
 //function for std::string -> std::function conversion for main menu
 static std::function<void()> genCommand(CMenuScreen * menu, std::vector<std::string> menuType, const std::string & string)
 {
-	static const std::vector<std::string> commandType = {"to", "campaigns", "start", "load", "exit", "highscores", "wiki"};
+	static const std::vector<std::string> commandType = {"to", "campaigns", "start", "load", "exit", "highscores", "wiki", "language"};
 
 	static const std::vector<std::string> gameType = {"single", "multi", "campaign", "tutorial", "battle"};
 
@@ -245,6 +248,10 @@ static std::function<void()> genCommand(CMenuScreen * menu, std::vector<std::str
 			{
 				return []() { ENGINE->windows().createAndPushWindow<WikiWindow>(WikiWindow::Style::BLUE); };
 			}
+			case 7: //language
+			{
+				return []() { ENGINE->windows().createAndPushWindow<CLanguageWindow>(); };
+			}
 			}
 		}
 	}
@@ -275,6 +282,10 @@ std::shared_ptr<CButton> CMenuEntry::createButton(CMenuScreen * parent, const Js
 
 	if (button["center"].Bool())
 		result->moveBy(Point(-result->pos.w/2, -result->pos.h/2));
+
+	// draws at once, so the button must be in place already
+	if (button["command"].String() == "language")
+		result->setTextOverlay(Languages::getLanguageOptions(Languages::getPreferredLanguage()).nameNative, FONT_MEDIUM, Colors::YELLOW);
 
 	return result;
 }
@@ -485,6 +496,72 @@ void CMainMenu::openHighScoreScreen()
 std::shared_ptr<CPicture> CMainMenu::createPicture(const JsonNode & config)
 {
 	return std::make_shared<CPicture>(ImagePath::fromJson(config["name"]), (int)config["x"].Float(), (int)config["y"].Float());
+}
+
+CLanguageWindow::CLanguageWindow()
+	: CWindowObject(BORDERED)
+{
+	OBJECT_CONSTRUCTION;
+
+	std::set<std::string> available = {"english"}; // language of the original game files
+	for(const auto & modID : LIBRARY->modh->getInstalledMods())
+	{
+		const auto & mod = LIBRARY->modh->getModInfo(modID);
+		if(mod.isTranslation())
+			available.insert(mod.getBaseLanguage());
+	}
+
+	constexpr int columns = 3;
+	constexpr Point cell(200, 38);
+	constexpr Point margin(20, 56);
+	const int rows = (static_cast<int>(available.size()) + columns - 1) / columns;
+
+	pos.w = columns * cell.x + 2 * margin.x - 10;
+	pos.h = margin.y + rows * cell.y + 60;
+
+	background = std::make_shared<FilledTexturePlayerIndexed>(ImagePath::builtin("DiBoxBck"), Rect(0, 0, pos.w, pos.h));
+	background->setPlayerColor(PlayerColor(1));
+	title = std::make_shared<CLabel>(pos.w / 2, 28, FONT_BIG, ETextAlignment::CENTER, Colors::YELLOW, LIBRARY->generaltexth->translate("vcmi.mainMenu.language"));
+
+	const std::string current = Languages::getPreferredLanguage();
+	for(const auto & language : Languages::getLanguageList())
+	{
+		if(!available.count(language.identifier))
+			continue;
+
+		const int index = static_cast<int>(buttons.size());
+		auto button = std::make_shared<CButton>(
+			margin + Point(index / rows * cell.x, index % rows * cell.y),
+			AnimationPath::builtin("settingsWindow/button190"),
+			CButton::tooltip(language.nameEnglish),
+			[this, id = language.identifier]() { select(id); });
+		const bool selected = language.identifier == current;
+		button->setTextOverlay(language.nameNative, FONT_MEDIUM, selected ? Colors::WHITE : Colors::YELLOW);
+		if(selected)
+			button->setBorderColor(Colors::WHITE);
+		buttons.push_back(button);
+	}
+
+	buttonCancel = std::make_shared<CButton>(Point(pos.w / 2 - 32, pos.h - 46), AnimationPath::builtin("ICANCEL.DEF"), CButton::tooltip(), [this]() { close(); }, EShortcut::GLOBAL_CANCEL);
+	center();
+}
+
+void CLanguageWindow::select(const std::string & language)
+{
+	if(language == Languages::getPreferredLanguage())
+	{
+		close();
+		return;
+	}
+
+	{
+		Settings general = settings.write["general"]["language"];
+		general->String() = language;
+		Settings restart = settings.write["session"]["restart"];
+		restart->Bool() = true;
+	}
+	// texts, images and voices are loaded once at startup, so the game restarts
+	GAME->onShutdownRequested(false);
 }
 
 CMultiMode::CMultiMode(ESelectionScreen ScreenType)

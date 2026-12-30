@@ -1,1 +1,4 @@
-{}
+{
+	"vcmi.lobby.filterLabel" : "필터:",
+	"vcmi.mainMenu.language" : "언어"
+}

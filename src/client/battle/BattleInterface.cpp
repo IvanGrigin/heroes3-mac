@@ -213,16 +213,19 @@ void BattleInterface::redrawBattlefield()
 
 void BattleInterface::stackReset(const CStack * stack)
 {
+	fieldController->invalidateMovementRange();
 	stacksController->stackReset(stack);
 }
 
 void BattleInterface::stackAdded(const CStack * stack)
 {
+	fieldController->invalidateMovementRange();
 	stacksController->stackAdded(stack, false);
 }
 
 void BattleInterface::stackRemoved(uint32_t stackID)
 {
+	fieldController->invalidateMovementRange();
 	stacksController->stackRemoved(stackID);
 	fieldController->redrawBackgroundWithHexes();
 	windowObject->updateQueue();
@@ -230,11 +233,13 @@ void BattleInterface::stackRemoved(uint32_t stackID)
 
 void BattleInterface::stackActivated(const CStack *stack)
 {
+	fieldController->invalidateMovementRange();
 	stacksController->stackActivated(stack);
 }
 
 void BattleInterface::stackMoved(const CStack *stack, const BattleHexArray & destHex, int distance, bool teleport)
 {
+	fieldController->invalidateMovementRange();
 	if (teleport)
 		stacksController->stackTeleported(stack, destHex, distance);
 	else
@@ -243,6 +248,7 @@ void BattleInterface::stackMoved(const CStack *stack, const BattleHexArray & des
 
 void BattleInterface::stacksAreAttacked(std::vector<StackAttackedInfo> attackedInfos)
 {
+	fieldController->invalidateMovementRange();
 	stacksController->stacksAreAttacked(attackedInfos);
 
 	BattleSideArray<int> killedBySide{0,0};
@@ -264,16 +270,19 @@ void BattleInterface::stacksAreAttacked(std::vector<StackAttackedInfo> attackedI
 
 void BattleInterface::stackAttacking( const StackAttackInfo & attackInfo )
 {
+	fieldController->invalidateMovementRange();
 	stacksController->stackAttacking(attackInfo);
 }
 
 void BattleInterface::newRoundFirst()
 {
+	fieldController->invalidateMovementRange();
 	waitForAnimations();
 }
 
 void BattleInterface::newRound()
 {
+	fieldController->invalidateMovementRange();
 	console->addText(LIBRARY->generaltexth->allTexts[412]);
 	round++;
 }
@@ -315,6 +324,7 @@ const CGHeroInstance * BattleInterface::getActiveHero()
 
 void BattleInterface::stackIsCatapulting(const CatapultAttack & ca)
 {
+	fieldController->invalidateMovementRange();
 	if (!siegeController)
 		return;
 
@@ -328,6 +338,7 @@ void BattleInterface::stackIsCatapulting(const CatapultAttack & ca)
 
 void BattleInterface::gateStateChanged(const EGateState state)
 {
+	fieldController->invalidateMovementRange();
 	if (siegeController)
 		siegeController->gateStateChanged(state);
 }
@@ -376,6 +387,7 @@ void BattleInterface::battleFinished(const BattleResult& br, QuestionID question
 
 void BattleInterface::spellCast(const BattleSpellCast * sc)
 {
+	fieldController->invalidateMovementRange();
 	waitForAnimations();
 
 	// Do not deactivate anything in tactics mode
@@ -545,6 +557,7 @@ void BattleInterface::spellCast(const BattleSpellCast * sc)
 
 void BattleInterface::battleStacksEffectsSet(const SetStackEffect & sse)
 {
+	fieldController->invalidateMovementRange();
 	if(stacksController->getActiveStack() != nullptr)
 		fieldController->redrawBackgroundWithHexes();
 }
@@ -672,6 +685,7 @@ std::shared_ptr<CPlayerBattleCallback> BattleInterface::getBattle() const
 
 void BattleInterface::endAction(const BattleAction &action)
 {
+	fieldController->invalidateMovementRange();
 	// deferred spell hit reactions (e.g. chain lightning) are left undriven; start them so the wait below completes them
 	if(!awaitingEvents.empty() && !hasAnimations())
 		executeStagedAnimations();
@@ -703,6 +717,7 @@ void BattleInterface::appendBattleLog(const std::string & newEntry)
 
 void BattleInterface::startAction(const BattleAction & action)
 {
+	fieldController->invalidateMovementRange();
 	stacksController->startAction(action);
 
 	if (!action.isUnitAction())
@@ -730,6 +745,7 @@ static bool immobile(const CStack *s)
 
 void BattleInterface::tacticNextStack(const CStack * current)
 {
+	fieldController->invalidateMovementRange();
 	if (!current)
 		current = stacksController->getActiveStack();
 
@@ -754,6 +770,7 @@ void BattleInterface::tacticNextStack(const CStack * current)
 
 void BattleInterface::obstaclePlaced(const std::shared_ptr<const CObstacleInstance> & oi)
 {
+	fieldController->invalidateMovementRange();
 	// if a spell cast is mid-flight, show the obstacle after the caster's animation reaches its climax (HIT stage)
 	if(!awaitingEvents.empty())
 		addToAnimationStage(EAnimationEvents::HIT, [this, oi](){ obstacleController->obstaclePlaced(oi); });
@@ -763,6 +780,7 @@ void BattleInterface::obstaclePlaced(const std::shared_ptr<const CObstacleInstan
 
 void BattleInterface::obstacleRemoved(const ObstacleChanges & obstacle)
 {
+	fieldController->invalidateMovementRange();
 	obstacleController->obstacleRemoved(obstacle);
 }
 

@@ -30,12 +30,21 @@ class FramerateManager
 
 	bool vsyncEnabled;
 
+	/// start time of the next frame; advanced by the target interval so that oversleep does not accumulate
+	TimePoint nextFrameTime = Clock::now();
+
+	/// frames are paced at the target rate even with vsync, see setThrottled
+	bool throttled = false;
+
 public:
 	FramerateManager(int targetFramerate);
 
 	/// must be called every frame
 	/// updates framerate calculations and executes sleep to maintain target frame rate
 	void framerateDelay();
+
+	/// Paces frames at the target rate even when vsync is on. Used while the window is not focused.
+	void setThrottled(bool value);
 
 	/// Marks a frame that was not rendered, so its time is not passed to animations
 	void skipFrame();

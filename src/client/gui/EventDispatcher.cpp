@@ -548,7 +548,8 @@ void EventDispatcher::dispatchMouseMoved(const Point & distance, const Point & p
 {
 	EventReceiversList newlyHovered;
 
-	auto hoverableCopy = hoverable;
+	// a vector snapshot: one allocation instead of a list node per element on every mouse move
+	const std::vector<AEventsReceiver *> hoverableCopy(hoverable.begin(), hoverable.end());
 	for(auto & elem : hoverableCopy)
 	{
 		if(elem->receiveEvent(position, AEventsReceiver::HOVER))
@@ -575,7 +576,7 @@ void EventDispatcher::dispatchMouseMoved(const Point & distance, const Point & p
 	}
 
 	//sending active, MotionInterested objects mouseMoved() call
-	EventReceiversList miCopy = motioninterested;
+	const std::vector<AEventsReceiver *> miCopy(motioninterested.begin(), motioninterested.end());
 	for(auto & elem : miCopy)
 	{
 		if (!vstd::contains(motioninterested, elem))
@@ -618,7 +619,7 @@ void EventDispatcher::dispatchTouchPress(const Point & position, bool down, int 
 
 void EventDispatcher::dispatchMouseDragged(const Point & currentPosition, const Point & lastUpdateDistance)
 {
-	EventReceiversList diCopy = draginterested;
+	const std::vector<AEventsReceiver *> diCopy(draginterested.begin(), draginterested.end());
 	for(auto & elem : diCopy)
 	{
 		if (elem->mouseClickedState)
@@ -628,7 +629,7 @@ void EventDispatcher::dispatchMouseDragged(const Point & currentPosition, const 
 
 void EventDispatcher::dispatchMouseDraggedPopup(const Point & currentPosition, const Point & lastUpdateDistance)
 {
-	EventReceiversList diCopy = dragPopupInterested;
+	const std::vector<AEventsReceiver *> diCopy(dragPopupInterested.begin(), dragPopupInterested.end());
 	for(auto & elem : diCopy)
 		elem->mouseDraggedPopup(currentPosition, lastUpdateDistance);
 }

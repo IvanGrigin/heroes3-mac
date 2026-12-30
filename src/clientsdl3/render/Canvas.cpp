@@ -496,13 +496,13 @@ void Canvas::drawText(const Point & position, const EFonts & font, const ColorRG
 	{
 		// The font stack writes glyphs into a surface, which a render target cannot accept,
 		// so the string is rasterized once and drawn as a texture from then on
-		auto image = GpuResources::get().textCache().getImage(font, text);
+		CachedText cached = GpuResources::get().textCache().getText(font, text);
 
-		if(image)
+		if(cached.image)
 		{
 			bindRenderTarget();
-			Point topLeft = transformPos(position) + TextTextureCache::getAlignmentOffset(font, alignment, text);
-			if(!image->drawTexture(GpuResources::get().renderer(), nullptr, topLeft, nullptr, colorDest, SDL_ALPHA_OPAQUE, EImageBlitMode::SIMPLE, ImageFlip{}))
+			Point topLeft = transformPos(position) + TextTextureCache::getAlignmentOffset(alignment, cached.size) - TextTextureCache::getPadding();
+			if(!cached.image->drawTexture(GpuResources::get().renderer(), nullptr, topLeft, nullptr, colorDest, SDL_ALPHA_OPAQUE, EImageBlitMode::SIMPLE, ImageFlip{}))
 				logGpuIssueOnce("rendered text has no texture representation");
 		}
 		return;
@@ -525,7 +525,15 @@ void Canvas::drawText(const Point & position, const EFonts & font, const ColorRG
 	{
 		// reuse the single-line GPU path per line, stepping down by the font's line height
 		const auto & fontPtrGpu = ENGINE->renderHandler().loadFont(font);
+		const int lineCount = static_cast<int>(text.size());
+		const int lineHeight = static_cast<int>(fontPtrGpu->getLineHeight());
+
+		// the block is anchored like the software path: centered or bottom-aligned as a whole
 		Point linePosition = position;
+		if(alignment == ETextAlignment::TOPCENTER || alignment == ETextAlignment::CENTER)
+			linePosition.y -= lineCount * lineHeight / 2;
+		else if(alignment == ETextAlignment::BOTTOMRIGHT)
+			linePosition.y -= lineCount * lineHeight;
 
 		for(const auto & line : text)
 		{

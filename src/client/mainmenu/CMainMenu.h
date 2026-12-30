@@ -21,6 +21,7 @@ class CTabbedInt;
 class CAnimImage;
 class CButton;
 class CFilledTexture;
+class FilledTexturePlayerIndexed;
 class CLabel;
 class VideoWidget;
 
@@ -68,6 +69,20 @@ class CMenuEntry : public CIntObject
 
 public:
 	CMenuEntry(CMenuScreen * parent, const JsonNode & config);
+};
+
+/// List of languages that have an installed translation, restarts the game with the selected one
+class CLanguageWindow : public CWindowObject
+{
+	std::shared_ptr<FilledTexturePlayerIndexed> background;
+	std::shared_ptr<CLabel> title;
+	std::vector<std::shared_ptr<CButton>> buttons;
+	std::shared_ptr<CButton> buttonCancel;
+
+	void select(const std::string & language);
+
+public:
+	CLanguageWindow();
 };
 
 /// Multiplayer mode

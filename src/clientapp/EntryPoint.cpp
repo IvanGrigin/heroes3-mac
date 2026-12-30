@@ -43,6 +43,9 @@
 
 #include <boost/program_options.hpp>
 #include <vstd/StringUtils.h>
+#ifdef VCMI_MAC
+#include <unistd.h>
+#endif
 
 #ifdef VCMI_SDL3
 // SDL_main.h is header-only in SDL3 and emits the platform entry point here.
@@ -472,6 +475,17 @@ int main(int argc, char * argv[])
 	{
 		logGlobal->info("Shutdown requested during initialization");
 	}
+
+#ifdef VCMI_MAC
+	// language was switched in the main menu; returns only on failure
+	if(settings["session"]["restart"].Bool())
+	{
+		// the launcher puts the translation mod back into the preset, it is dropped while another language is active
+		const auto launcher = boost::filesystem::current_path() / "Start";
+		execl(launcher.c_str(), launcher.c_str(), nullptr);
+		execv(argv[0], argv);
+	}
+#endif
 	return 0;
 }
 
